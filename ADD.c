@@ -1,10 +1,11 @@
 #include "header.h"
 
+int next_roll = 1;
+
 void ADD_DETAILS(ST **ptr)
 {
     ST *new = (ST *)malloc(sizeof(ST));
     ST *temp;
-    int roll = 1;
 
     if (new == NULL)
     {
@@ -12,28 +13,8 @@ void ADD_DETAILS(ST **ptr)
         return;
     }
 
-    // Find the smallest available roll number
-    while (1)
-    {
-        temp = *ptr;
+    new->roll = next_roll++;
 
-        while (temp != NULL)
-        {
-            if (temp->roll == roll)
-                break;
-
-            temp = temp->next;
-        }
-
-        if (temp == NULL)
-            break;
-
-        roll++;
-    }
-
-    new->roll = roll;
-
-    // Get student details
     printf("Enter the name: ");
     scanf(" %[^\n]", new->name);
 
@@ -42,22 +23,20 @@ void ADD_DETAILS(ST **ptr)
 
     new->next = NULL;
 
-    // Insert new node
     if (*ptr == NULL)
     {
         *ptr = new;
     }
     else
     {
-        ST *last = *ptr;
+        temp = *ptr;
 
-        while (last->next != NULL)
-            last = last->next;
+        while (temp->next != NULL)
+            temp = temp->next;
 
-        last->next = new;
+        temp->next = new;
     }
 
     printf("\nDetails Added Successfully...\n");
     printf("Roll Number: %d\n", new->roll);
 }
-
