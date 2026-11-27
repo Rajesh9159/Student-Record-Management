@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+extern int next_roll;
 
 typedef struct st
 {
